@@ -4,8 +4,10 @@ import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
@@ -16,6 +18,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.IconCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.drawable.toBitmapOrNull
 import androidx.core.view.MenuProvider
@@ -40,6 +43,7 @@ import com.sdex.activityrunner.databinding.ActivityAddShortcutBinding
 import com.sdex.activityrunner.db.history.HistoryModel
 import com.sdex.activityrunner.extensions.serializable
 import com.sdex.activityrunner.util.makeShortcutIntent
+import kotlin.math.max
 import kotlin.properties.Delegates
 
 /**
@@ -61,6 +65,7 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
     private var originalBitmap: Bitmap? = null
     private var iconPack: IconPack? = null
     private var isAdaptiveBitmap = true
+    private var isFullBleed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -111,7 +116,18 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
                             resource: Drawable,
                             transition: Transition<in Drawable>?,
                         ) {
-                            originalBitmap = resource.toBitmap()
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                                resource is AdaptiveIconDrawable
+                            ) {
+                                // keep the layers unmasked, the launcher applies its own mask
+                                isFullBleed = true
+                                val viewportSize =
+                                    max(launcherLargeIconSize, resource.intrinsicWidth)
+                                originalBitmap = resource.toFullBleedBitmap(viewportSize)
+                            } else {
+                                isFullBleed = false
+                                originalBitmap = resource.toBitmap()
+                            }
                             updateIconPreview()
                         }
 
@@ -202,9 +218,13 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
         bitmap = source.applyShortcutTweaks(
             isAdaptiveBitmap = isAdaptiveBitmap,
             invertIconColors = binding.invertIconColors.isChecked,
+            isFullBleed = isFullBleed,
         )
 
-        binding.icon.setImageBitmap(bitmap)
+        // preview the icon the way the launcher shows it: as an adaptive icon
+        binding.icon.setImageDrawable(
+            bitmap?.let { IconCompat.createWithAdaptiveBitmap(it).loadDrawable(this) },
+        )
     }
 
     override val iconDialogIconPack: IconPack?
@@ -215,6 +235,7 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
         IconDrawableLoader(this).loadDrawable(icon)
         val resource = icon.drawable
         isAdaptiveBitmap = false
+        isFullBleed = false
         originalBitmap = resource?.toBitmap(
             width = launcherLargeIconSize,
             height = launcherLargeIconSize,
@@ -268,6 +289,7 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
                         transition: Transition<in Bitmap>?,
                     ) {
                         isAdaptiveBitmap = true
+                        isFullBleed = false
                         originalBitmap = resource
                         updateIconPreview()
                     }
