@@ -30,6 +30,19 @@
     <string name="shortcut_icon_preset">Select from icons</string>
     <string name="shortcut_invert_icon_colors">Invert icon colors</string>
     <string name="shortcut_options">Options</string>
+    <string name="shortcut_icon_color">Icon color</string>
+    <string name="shortcut_background_color">Background color</string>
+    <string name="shortcut_swap_colors">Swap colors</string>
+    <string name="shortcut_reset_colors">Reset</string>
+    <string name="color_picker_presets">Presets</string>
+    <string name="color_picker_custom">Custom</string>
+    <string name="color_picker_brightness">Brightness</string>
+    <string name="color_picker_hex">Hex</string>
+    <string name="color_picker_current">Current</string>
+    <string name="color_picker_new">New</string>
+    <string name="color_picker_select">Select</string>
+    <!-- %1$s is a contrast ratio, for example 1.4 -->
+    <string name="color_picker_low_contrast">Low contrast (%1$s:1)</string>
     <string name="create_shortcut_non_exported_warning">Launching this activity requires root permission</string>
     <!-- launching activity -->
     <string name="starting_activity">Starting activity: %s</string>

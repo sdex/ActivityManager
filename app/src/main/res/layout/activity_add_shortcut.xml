@@ -145,6 +145,107 @@
                     android:orientation="vertical"
                     android:showDividers="middle">
 
+                    <!-- Icon-pack glyphs only -->
+                    <LinearLayout
+                        android:id="@+id/iconColorRow"
+                        style="@style/ShortcutColorRow"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <View
+                            android:id="@+id/iconColorSwatch"
+                            android:layout_width="@dimen/shortcut_color_swatch_size"
+                            android:layout_height="@dimen/shortcut_color_swatch_size" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/shortcut_icon_color"
+                                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                            <TextView
+                                android:id="@+id/iconColorValue"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textColor="?android:attr/textColorSecondary"
+                                tools:text="#000000" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- Icon-pack glyphs only -->
+                    <LinearLayout
+                        android:id="@+id/backgroundColorRow"
+                        style="@style/ShortcutColorRow"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <View
+                            android:id="@+id/backgroundColorSwatch"
+                            android:layout_width="@dimen/shortcut_color_swatch_size"
+                            android:layout_height="@dimen/shortcut_color_swatch_size" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/shortcut_background_color"
+                                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                            <TextView
+                                android:id="@+id/backgroundColorValue"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textColor="?android:attr/textColorSecondary"
+                                tools:text="#FFFFFF" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/colorActions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/swapColors"
+                            style="?attr/borderlessButtonStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/shortcut_swap_colors" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/resetColors"
+                            style="?attr/borderlessButtonStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/shortcut_reset_colors" />
+
+                    </LinearLayout>
+
+                    <!-- Images and app icons; glyphs use the colors above -->
                     <com.google.android.material.checkbox.MaterialCheckBox
                         android:id="@+id/invertIconColors"
                         android:layout_width="match_parent"

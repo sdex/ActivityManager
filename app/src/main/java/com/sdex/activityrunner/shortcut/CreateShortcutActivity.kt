@@ -4,10 +4,8 @@ import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
@@ -16,14 +14,17 @@ import android.view.View
 import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
+import androidx.activity.viewModels
+import androidx.annotation.StringRes
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.IconCompat
-import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.drawable.toBitmapOrNull
 import androidx.core.view.MenuProvider
 import androidx.core.view.isVisible
 import androidx.core.widget.doOnTextChanged
+import androidx.lifecycle.flowWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.bumptech.glide.request.target.CustomTarget
@@ -44,7 +45,7 @@ import com.sdex.activityrunner.db.history.HistoryModel
 import com.sdex.activityrunner.extensions.serializable
 import com.sdex.activityrunner.shortcut.widget.ShortcutWidgetProvider
 import com.sdex.activityrunner.util.makeShortcutIntent
-import kotlin.math.max
+import kotlinx.coroutines.launch
 import kotlin.properties.Delegates
 
 /**
@@ -62,11 +63,8 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
         uri?.let { loadIcon(uri) }
     }
     private var launcherLargeIconSize by Delegates.notNull<Int>()
-    private var bitmap: Bitmap? = null
-    private var originalBitmap: Bitmap? = null
+    private val viewModel: CreateShortcutViewModel by viewModels()
     private var iconPack: IconPack? = null
-    private var isAdaptiveBitmap = true
-    private var isFullBleed = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -105,38 +103,12 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
         val activityManager = getSystemService(ACTIVITY_SERVICE) as ActivityManager
         launcherLargeIconSize = activityManager.launcherLargeIconSize
 
+        // after a rotation the ViewModel already has the icon, possibly one the user picked
+        if (activityModel != null && !viewModel.hasIcon) {
+            loadActivityIcon(activityModel)
+        }
+
         if (activityModel != null) {
-            isAdaptiveBitmap = true
-
-            Glide.with(this)
-                .load(activityModel)
-                .error(R.drawable.bookmark_24px)
-                .into(
-                    object : CustomTarget<Drawable>() {
-                        override fun onResourceReady(
-                            resource: Drawable,
-                            transition: Transition<in Drawable>?,
-                        ) {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
-                                resource is AdaptiveIconDrawable
-                            ) {
-                                // keep the layers unmasked, the launcher applies its own mask
-                                isFullBleed = true
-                                val viewportSize =
-                                    max(launcherLargeIconSize, resource.intrinsicWidth)
-                                originalBitmap = resource.toFullBleedBitmap(viewportSize)
-                            } else {
-                                isFullBleed = false
-                                originalBitmap = resource.toBitmap()
-                            }
-                            updateIconPreview()
-                        }
-
-                        override fun onLoadCleared(placeholder: Drawable?) {
-                        }
-                    },
-                )
-
             binding.activityInfo.isVisible = true
             binding.className.text = activityModel.componentName.className
 
@@ -162,22 +134,44 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
             binding.label.setText(historyModel.name)
             binding.valueLayout.endIconMode = TextInputLayout.END_ICON_CLEAR_TEXT
 
-            isAdaptiveBitmap = false
-            originalBitmap = ContextCompat.getDrawable(
-                this,
-                R.drawable.bookmark_24px,
-            )?.toBitmapOrNull()
-
-            updateIconPreview()
+            ContextCompat.getDrawable(this, R.drawable.bookmark_24px)
+                ?.toBitmapOrNull()
+                ?.let { viewModel.setDefaultIcon(it, ShortcutIconSource.GLYPH) }
         }
 
-        binding.invertIconColors.setOnCheckedChangeListener { _, _ ->
-            updateIconPreview()
+        binding.invertIconColors.setOnCheckedChangeListener { _, isChecked ->
+            viewModel.setInvertImage(isChecked)
+        }
+
+        setUpColorOptions()
+
+        lifecycleScope.launch {
+            viewModel.uiState.flowWithLifecycle(lifecycle)
+                .collect { render(it) }
         }
 
         binding.changeIconButton.setOnClickListener {
             showIconMenu(it)
         }
+    }
+
+    private fun loadActivityIcon(activityModel: ActivityModel) {
+        Glide.with(this)
+            .load(activityModel)
+            .error(R.drawable.bookmark_24px)
+            .into(
+                object : CustomTarget<Drawable>() {
+                    override fun onResourceReady(
+                        resource: Drawable,
+                        transition: Transition<in Drawable>?,
+                    ) {
+                        viewModel.setDefaultActivityIcon(resource, launcherLargeIconSize)
+                    }
+
+                    override fun onLoadCleared(placeholder: Drawable?) {
+                    }
+                },
+            )
     }
 
     private fun createShortcut(
@@ -192,7 +186,7 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
             return
         }
 
-        val shortcutBitmap = bitmap
+        val shortcutBitmap = viewModel.uiState.value.icon
 
         val intent = activityModel?.makeShortcutIntent(
             context = this,
@@ -224,24 +218,62 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
         finish()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        bitmap = null
-        originalBitmap = null
-    }
-
-    private fun updateIconPreview() {
-        val source = originalBitmap ?: return
-
-        bitmap = source.applyShortcutTweaks(
-            isAdaptiveBitmap = isAdaptiveBitmap,
-            invertIconColors = binding.invertIconColors.isChecked,
-            isFullBleed = isFullBleed,
-        )
-
+    private fun render(state: CreateShortcutUiState) {
         // preview the icon the way the launcher shows it: as an adaptive icon
         binding.icon.setImageDrawable(
-            bitmap?.let { IconCompat.createWithAdaptiveBitmap(it).loadDrawable(this) },
+            state.icon?.let { IconCompat.createWithAdaptiveBitmap(it).loadDrawable(this) },
+        )
+
+        binding.iconColorRow.isVisible = state.showColorOptions
+        binding.backgroundColorRow.isVisible = state.showColorOptions
+        binding.colorActions.isVisible = state.showColorOptions
+        binding.invertIconColors.isVisible = state.showInvert
+        binding.invertIconColors.isChecked = state.style.invertImage
+
+        binding.iconColorSwatch.setSwatchColor(state.style.glyphColor)
+        binding.iconColorValue.text = state.style.glyphColor.toHexColor()
+        binding.backgroundColorSwatch.setSwatchColor(state.style.glyphBackground)
+        binding.backgroundColorValue.text = state.style.glyphBackground.toHexColor()
+    }
+
+    private fun setUpColorOptions() {
+        val fragments = supportFragmentManager
+        fragments.setFragmentResultListener(REQUEST_ICON_COLOR, this) { _, result ->
+            viewModel.setIconColor(result.getInt(ShortcutColorPickerDialog.KEY_COLOR))
+        }
+        fragments.setFragmentResultListener(REQUEST_BACKGROUND_COLOR, this) { _, result ->
+            viewModel.setBackgroundColor(result.getInt(ShortcutColorPickerDialog.KEY_COLOR))
+        }
+
+        binding.iconColorRow.setOnClickListener {
+            showColorPicker(
+                requestKey = REQUEST_ICON_COLOR,
+                title = R.string.shortcut_icon_color,
+                request = viewModel.iconColorRequest(),
+            )
+        }
+        binding.backgroundColorRow.setOnClickListener {
+            showColorPicker(
+                requestKey = REQUEST_BACKGROUND_COLOR,
+                title = R.string.shortcut_background_color,
+                request = viewModel.backgroundColorRequest(),
+            )
+        }
+        binding.swapColors.setOnClickListener { viewModel.swapColors() }
+        binding.resetColors.setOnClickListener { viewModel.resetColors() }
+    }
+
+    private fun showColorPicker(
+        requestKey: String,
+        @StringRes title: Int,
+        request: ColorPickerRequest,
+    ) {
+        ShortcutColorPickerDialog.show(
+            fragmentManager = supportFragmentManager,
+            requestKey = requestKey,
+            title = title,
+            color = request.color,
+            contrastColor = request.contrastColor,
         )
     }
 
@@ -251,15 +283,7 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
     override fun onIconDialogIconsSelected(dialog: IconDialog, icons: List<Icon>) {
         val icon = icons.first()
         IconDrawableLoader(this).loadDrawable(icon)
-        val resource = icon.drawable
-        isAdaptiveBitmap = false
-        isFullBleed = false
-        originalBitmap = resource?.toBitmap(
-            width = launcherLargeIconSize,
-            height = launcherLargeIconSize,
-        )
-
-        updateIconPreview()
+        icon.drawable?.let { viewModel.setGlyph(it, launcherLargeIconSize) }
     }
 
     private fun showIconMenu(it: View) {
@@ -306,10 +330,7 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
                         resource: Bitmap,
                         transition: Transition<in Bitmap>?,
                     ) {
-                        isAdaptiveBitmap = true
-                        isFullBleed = false
-                        originalBitmap = resource
-                        updateIconPreview()
+                        viewModel.setImage(resource)
                     }
 
                     override fun onLoadCleared(placeholder: Drawable?) {
@@ -350,6 +371,8 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
         private const val ARG_ACTIVITY_MODEL = "arg_activity_model"
         private const val ARG_HISTORY_MODEL = "arg_history_model"
         private const val ICON_DIALOG_TAG = "icons_dialog"
+        private const val REQUEST_ICON_COLOR = "request_icon_color"
+        private const val REQUEST_BACKGROUND_COLOR = "request_background_color"
 
         fun start(context: Context, activityModel: ActivityModel) {
             context.startActivity(

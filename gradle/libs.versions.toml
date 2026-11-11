@@ -29,6 +29,7 @@ material = "1.14.0"
 hilt-compose = "1.4.0"
 timber = "5.0.1"
 icondialog = "3.3.0"
+colorpickerview = "2.5.0"
 iconpack-community-material = "5.3.45"
 recyclerview-fastscroll = "2.0.1"
 apk-parser = "2.6.10"
@@ -68,6 +69,7 @@ hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hil
 hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hilt-compose" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
 icondialog = { module = "com.maltaisn:icondialog", version.ref = "icondialog" }
+colorpickerview = { module = "com.github.skydoves:colorpickerview", version.ref = "colorpickerview" }
 iconpack-community-material = { module = "com.maltaisn:iconpack-community-material", version.ref = "iconpack-community-material" }
 recyclerview-fastscroll = { module = "com.simplecityapps:recyclerview-fastscroll", version.ref = "recyclerview-fastscroll" }
 apk-parser = { module = "net.dongliu:apk-parser", version.ref = "apk-parser" }

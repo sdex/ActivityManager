@@ -154,6 +154,7 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.timber)
     implementation(libs.icondialog)
+    implementation(libs.colorpickerview)
     implementation(libs.iconpack.community.material)
     implementation(libs.recyclerview.fastscroll)
     implementation(libs.apk.parser)

@@ -39,4 +39,8 @@
     <dimen name="preferences_card_content_padding_vertical">8dp</dimen>
     <dimen name="preferences_card_spacing">12dp</dimen>
 
+
+    <dimen name="color_picker_swatch_size">32dp</dimen>
+    <dimen name="color_picker_swatch_margin">4dp</dimen>
+    <dimen name="shortcut_color_swatch_size">32dp</dimen>
 </resources>

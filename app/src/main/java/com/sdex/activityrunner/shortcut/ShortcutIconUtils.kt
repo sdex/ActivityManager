@@ -4,8 +4,11 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.os.Build
+import androidx.annotation.ColorInt
 import androidx.annotation.RequiresApi
 import androidx.core.graphics.createBitmap
 import kotlin.math.max
@@ -34,21 +37,51 @@ fun AdaptiveIconDrawable.toFullBleedBitmap(viewportSize: Int): Bitmap {
     return bitmap
 }
 
+/** Where the shortcut icon comes from; it decides which options apply. */
+enum class ShortcutIconSource {
+    /** An icon-pack glyph or the default bookmark: tinted, drawn on a background color. */
+    GLYPH,
+
+    /** A gallery image or a legacy app icon: transparent areas get a background color. */
+    IMAGE,
+
+    /** The unmasked layers of an adaptive app icon (see [toFullBleedBitmap]). */
+    FULL_BLEED,
+}
+
 /**
- * @param isAdaptiveBitmap the source is an image or an app icon (no background is drawn).
- * @param isFullBleed the source already covers the full adaptive canvas
- * (see [toFullBleedBitmap]), so no padding is added.
+ * User choices for the shortcut icon. [glyphColor] and [glyphBackground] apply to
+ * [ShortcutIconSource.GLYPH], [imageBackground] and [invertImage] to the other sources.
  */
+data class ShortcutIconStyle(
+    @param:ColorInt val glyphColor: Int = DEFAULT_GLYPH_COLOR,
+    @param:ColorInt val glyphBackground: Int = DEFAULT_GLYPH_BACKGROUND,
+    @param:ColorInt val imageBackground: Int = DEFAULT_IMAGE_BACKGROUND,
+    val invertImage: Boolean = false,
+) {
+
+    companion object {
+        const val DEFAULT_GLYPH_COLOR = Color.BLACK
+        const val DEFAULT_GLYPH_BACKGROUND = Color.WHITE
+
+        // adaptive icons fill transparent areas with black anyway, so black keeps the old look
+        const val DEFAULT_IMAGE_BACKGROUND = Color.BLACK
+    }
+}
+
 fun Bitmap.applyShortcutTweaks(
-    isAdaptiveBitmap: Boolean,
-    invertIconColors: Boolean,
-    isFullBleed: Boolean = false,
+    source: ShortcutIconSource,
+    style: ShortcutIconStyle,
 ): Bitmap {
     val paint = Paint().apply {
         isAntiAlias = true
         isFilterBitmap = true
-        if (invertIconColors) {
-            colorFilter = ShortcutColorInvertColorFilter()
+        colorFilter = when {
+            source == ShortcutIconSource.GLYPH ->
+                PorterDuffColorFilter(style.glyphColor, PorterDuff.Mode.SRC_IN)
+
+            style.invertImage -> ShortcutColorInvertColorFilter()
+            else -> null
         }
     }
 
@@ -57,10 +90,10 @@ fun Bitmap.applyShortcutTweaks(
     // Icon-pack glyphs are drawn with a background, so shrink them to ~48dp to keep their
     // corners inside the circular mask (canvas = 2.25x source).
     val sourceMaxSide = max(width, height)
-    val scale = when {
-        isFullBleed -> 1f
-        isAdaptiveBitmap -> ADAPTIVE_CANVAS_SCALE
-        else -> GLYPH_CANVAS_SCALE
+    val scale = when (source) {
+        ShortcutIconSource.FULL_BLEED -> 1f
+        ShortcutIconSource.IMAGE -> ADAPTIVE_CANVAS_SCALE
+        ShortcutIconSource.GLYPH -> GLYPH_CANVAS_SCALE
     }
     val canvasSize = (sourceMaxSide * scale).toInt()
 
@@ -75,13 +108,11 @@ fun Bitmap.applyShortcutTweaks(
 
     val canvas = Canvas(tweakedIcon)
 
-    if (!isAdaptiveBitmap) {
-        val backgroundColor = if (invertIconColors) {
-            Color.BLACK
-        } else {
-            Color.WHITE
-        }
-        canvas.drawColor(backgroundColor)
+    when (source) {
+        ShortcutIconSource.GLYPH -> canvas.drawColor(style.glyphBackground.opaque())
+        ShortcutIconSource.IMAGE -> canvas.drawColor(style.imageBackground.opaque())
+        // the adaptive icon layers are opaque already
+        ShortcutIconSource.FULL_BLEED -> Unit
     }
 
     canvas.drawBitmap(

@@ -10,6 +10,7 @@ Features
 * Launch non-exported activities with root or rootless with Shizuku
 * Create custom shortcuts for activities
 * Set any shortcut icon from the storage or use built-in Material icons
+* Pick the icon and background colors of a shortcut
 * Create and start any custom intents using Intent Builder
 * Explore an app's details with Manifest Viewer
 

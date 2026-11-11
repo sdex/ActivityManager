@@ -1,3 +1,6 @@
+## Unreleased
+- add icon and background color pickers for shortcut icons
+
 ## 5.5.4 (11 Nov 2026)
 - show history in multiple columns on large screens (thanks @Jesse205)
 - update history item indicators for set intent fields
