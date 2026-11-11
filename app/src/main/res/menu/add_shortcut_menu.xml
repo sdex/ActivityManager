@@ -9,4 +9,9 @@
         app:iconTint="@color/white"
         app:showAsAction="always" />
 
+    <item
+        android:id="@+id/action_save_widget"
+        android:title="@string/shortcut_create_widget"
+        app:showAsAction="never" />
+
 </menu>

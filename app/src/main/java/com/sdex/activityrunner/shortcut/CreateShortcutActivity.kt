@@ -42,6 +42,7 @@ import com.sdex.activityrunner.commons.BaseActivity
 import com.sdex.activityrunner.databinding.ActivityAddShortcutBinding
 import com.sdex.activityrunner.db.history.HistoryModel
 import com.sdex.activityrunner.extensions.serializable
+import com.sdex.activityrunner.shortcut.widget.ShortcutWidgetProvider
 import com.sdex.activityrunner.util.makeShortcutIntent
 import kotlin.math.max
 import kotlin.properties.Delegates
@@ -179,7 +180,11 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
         }
     }
 
-    private fun createShortcut(activityModel: ActivityModel?, historyModel: HistoryModel?) {
+    private fun createShortcut(
+        activityModel: ActivityModel?,
+        historyModel: HistoryModel?,
+        asWidget: Boolean = false,
+    ) {
         binding.valueLayout.error = null
         val shortcutName = binding.label.text.toString()
         if (shortcutName.isBlank()) {
@@ -194,7 +199,20 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
             useRoot = binding.launchWithRoot.isChecked,
         ) ?: historyModel?.makeShortcutIntent()
 
-        intent?.let {
+        if (intent != null && asWidget) {
+            // a widget has no launcher badge, unlike a pinned shortcut
+            val requested = ShortcutWidgetProvider.requestPin(
+                context = this,
+                label = shortcutName,
+                intent = intent,
+                icon = shortcutBitmap,
+            )
+            if (!requested) {
+                Toast.makeText(this, R.string.shortcut_widget_not_supported, Toast.LENGTH_SHORT)
+                    .show()
+                return
+            }
+        } else if (intent != null) {
             createShortcut(
                 context = this,
                 name = shortcutName,
@@ -306,12 +324,19 @@ class CreateShortcutActivity : BaseActivity(), IconDialog.Callback {
     ) : MenuProvider {
         override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
             menuInflater.inflate(R.menu.add_shortcut_menu, menu)
+            menu.findItem(R.id.action_save_widget)?.isVisible =
+                ShortcutWidgetProvider.isPinSupported(this@CreateShortcutActivity)
         }
 
         override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
             return when (menuItem.itemId) {
                 R.id.action_save -> {
                     createShortcut(activityModel, historyModel)
+                    true
+                }
+
+                R.id.action_save_widget -> {
+                    createShortcut(activityModel, historyModel, asWidget = true)
                     true
                 }
 
