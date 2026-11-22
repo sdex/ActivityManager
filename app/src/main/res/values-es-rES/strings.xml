@@ -16,10 +16,14 @@
     <string name="shortcut_name">Etiqueta</string>
     <string name="shortcut_name_empty">La etiqueta no puede estar vacía</string>
     <string name="shortcut_create">Crear</string>
+    <string name="shortcut_change_icon">Cambiar icono</string>
     <string name="shortcut_set_icon_tooltip">Pulsa para cambiar el icono</string>
     <string name="icons_loading_error">No se pudo cargar los íconos</string>
     <string name="shortcut_icon_gallery">Elegir de la galería</string>
     <string name="shortcut_icon_preset">Seleccionar desde iconos</string>
+    <string name="shortcut_invert_icon_colors">Invertir colores de icono</string>
+    <string name="shortcut_options">Opciones</string>
+    <string name="create_shortcut_non_exported_warning">Iniciar esta actividad requiere permisos de root</string>
     <!-- launching activity -->
     <string name="starting_activity">Iniciando actividad: %s</string>
     <string name="starting_activity_failed">Error al iniciar la actividad: %s</string>
@@ -30,8 +34,13 @@
     <string name="starting_activity_root_error">Error al iniciar la actividad usando root</string>
     <string name="starting_activity_root_not_available">El root no está disponible o el permiso no fue concedido</string>
     <!-- Shizuku method setup wizard -->
+    <string name="onboarding_title">Configurar Shizuku</string>
+    <string name="onboarding_step_install_title">Instalar Shizuku</string>
+    <string name="onboarding_action_install_shizuku">Instalar</string>
+    <string name="onboarding_action_open_shizuku">Abrir</string>
     <string name="activities_list_empty_text">No hay actividades exportadas</string>
     <string name="activities_list_empty_action">Mostrar no exportadas</string>
+    <string name="activities_list_non_exported_show_always">Mostrar siempre</string>
     <string name="activities_list_failed_loading">Error al abrir \"%1$s\"</string>
     <string name="action_about">Acerca de</string>
     <string name="action_launch_intent">Lanzador de intents</string>
@@ -59,6 +68,8 @@
     <string name="about_source_code">Código fuente</string>
     <string name="about_version">Versión</string>
     <string name="about_bug_tracker">Reporte un problema</string>
+    <string name="about_suggest_idea">Sugerir una idea</string>
+    <string name="about_translation">Ayudar con la traducción</string>
     <string name="about_open_source">Librerías Open-Source</string>
     <string name="donate_message">Si te gusta la app, por favor considera hacer una donación</string>
     <string name="donate_action_text">Donar</string>
@@ -75,6 +86,7 @@
     <string name="history_item_dialog_remove">Eliminar</string>
     <string name="history_item_dialog_add_shortcut">Crear acceso directo</string>
     <string name="history_item_dialog_export_uri">Exportar como URI</string>
+    <string name="history_item_dialog_export_shell">Exportar como comando de shell</string>
     <string name="yes">Si</string>
     <string name="dialog_add_extra_title">Añadir extra</string>
     <string name="dialog_add_extra_key_empty">La clave no puede estar vacía</string>
