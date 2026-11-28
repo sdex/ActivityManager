@@ -3,10 +3,11 @@
     <string name="history_activity">Historial</string>
     <!-- activity options -->
     <string name="activity_option_launch_params">Lanzar actividad con parámetros</string>
-    <string name="activity_option_launch_root">Iniciar actividad con root</string>
+    <string name="activity_option_launch_root">Iniciar actividad con \"Root\"</string>
     <string name="activity_option_create_shortcut">Crear acceso directo</string>
     <!-- application options -->
     <string name="application_option_open">Lanzar la aplicación</string>
+    <string name="application_option_pin">Español</string>
     <string name="application_option_open_manifest">Abrir el visor del manifiesto</string>
     <string name="application_option_open_info">Abrir informacione la aplicación</string>
     <string name="application_option_open_market">Abrir en el App Market</string>
@@ -106,7 +107,14 @@
     <string name="pref_header_advanced">Avanzado</string>
     <string name="pref_advanced_not_exported_title">Mostrar actividades no exportadas</string>
     <string name="pref_advanced_not_exported_summary">Se puede ejecutar sólo usando root</string>
+    <string name="pref_header_root">Root</string>
+    <string name="pref_root_config_summary">Customize the \'su\' executable used to launch activities with root</string>
+    <string name="pref_intercept_intents_title">Intercept intents</string>
+    <string name="pref_intercept_intents_summary">Show Activity Manager in the system share and open dialogs to inspect incoming intents</string>
+    <string name="pref_advanced_clear_cache_summary">Rebuild the list of installed apps from scratch</string>
     <!-- intent analyzer, the labels that name an Android API field live in strings_common.xml -->
+    <string name="analyzer_section_general">General</string>
+    <string name="analyzer_section_handlers">Handlers</string>
     <string-array name="pref_appearance_theme_list_titles">
         <item>Sistema</item>
         <item>Claro</item>
