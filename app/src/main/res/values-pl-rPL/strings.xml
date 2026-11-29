@@ -51,6 +51,7 @@
     <string name="activities_list_empty_action">Pokaż niewyeksportowane</string>
     <string name="activities_list_non_exported_show_once">Tylko raz</string>
     <string name="activities_list_non_exported_show_always">Zawsze pokazuj</string>
+    <string name="highlight_disabled_activities">Podświetlaj wyłączone działania</string>
     <string name="activities_list_failed_loading">Nie udało się otworzyć \"%1$s\"</string>
     <string name="action_about">O aplikacji</string>
     <string name="action_launch_intent">Launcher intencji</string>
@@ -128,6 +129,7 @@
     <string name="pref_header_launch">Uruchom</string>
     <string name="pref_launch_toast_title">Pokazuj komunikat startowy</string>
     <string name="pref_launch_toast_summary">Wyświetlaj komunikat podczas uruchamiania aktywności</string>
+    <string name="pref_header_root">Root</string>
     <string name="pref_root_config_summary">Dostosuj plik wykonywalny „su” używany do uruchamiania aktywności z uprawnieniami roota</string>
     <string name="pref_header_intent">Intencje</string>
     <string name="pref_intercept_intents_title">Przechwyć intencje</string>
