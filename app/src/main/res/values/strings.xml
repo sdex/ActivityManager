@@ -103,9 +103,11 @@
     <string name="about_open_source">Open source libraries</string>
     <string name="donate_snackbar_text">@string/about_donation</string>
     <string name="donate_snackbar_action_text">@string/donate_action_text</string>
-    <string name="donate_message">If you are using Activity Manager and have enjoyed it, then this is a very powerful way to say thank you! By donating, you are helping make this tool, that already helps you, sustainable and healthy.</string>
+    <string name="donate_message">Activity Manager is free and open source, with no ads. If it\'s useful to you, a donation is a great way to say thank you and helps keep it maintained.</string>
     <string name="donate_action_text">Donate</string>
     <string name="donate_negative_action_text">Never ask</string>
+    <string name="donate_prompt_later">Not now</string>
+    <string name="donate_thanks">Thank you for your support!</string>
     <string name="input_key">Input key</string>
     <string name="input_value">Input value</string>
     <string name="key">Key</string>
@@ -155,6 +157,8 @@
     <string name="pref_header_experimental">Experimental</string>
     <string name="pref_card_layout_title">Card layout</string>
     <string name="pref_card_layout_summary">Show apps and activities as cards</string>
+    <string name="pref_donated_title">I already donated</string>
+    <string name="pref_donated_summary">Hide the donation reminder on the main screen</string>
     <string name="pref_advanced_clear_cache_title">Clear app cache</string>
     <string name="pref_advanced_clear_cache_summary">Rebuild the list of installed apps from scratch</string>
     <string name="pref_advanced_clear_cache_done">App cache cleared</string>

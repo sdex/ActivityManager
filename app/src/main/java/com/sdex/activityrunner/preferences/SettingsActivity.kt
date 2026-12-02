@@ -13,6 +13,7 @@ import com.sdex.activityrunner.app.dialog.RootConfigDialog
 import com.sdex.activityrunner.commons.BaseActivity
 import com.sdex.activityrunner.databinding.ActivitySettingsBinding
 import com.sdex.activityrunner.intent.analyzer.IntentInterceptor
+import com.sdex.activityrunner.util.AppUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -67,6 +68,21 @@ class SettingsActivity : BaseActivity() {
         binding.clearCache.setOnClickListener {
             ClearCacheDialog.newInstance()
                 .show(supportFragmentManager, ClearCacheDialog.TAG)
+        }
+
+        binding.donate.setOnClickListener {
+            AppUtils.openLink(this, getString(R.string.donate_link))
+        }
+
+        binding.switchDonated.isChecked = appPreferences.hasDonated
+        binding.switchDonated.setOnCheckedChangeListener { _, isChecked ->
+            appPreferences.hasDonated = isChecked
+            if (isChecked) {
+                Toast.makeText(this, R.string.donate_thanks, Toast.LENGTH_SHORT).show()
+            }
+        }
+        binding.donated.setOnClickListener {
+            binding.switchDonated.isChecked = !binding.switchDonated.isChecked
         }
 
         lifecycleScope.launch {

@@ -14,6 +14,7 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.sdex.activityrunner.about.AboutActivity
+import com.sdex.activityrunner.about.DonatePrompt
 import com.sdex.activityrunner.app.ActivitiesListActivity
 import com.sdex.activityrunner.app.ApplicationsListAdapter
 import com.sdex.activityrunner.app.MainViewModel
@@ -26,6 +27,7 @@ import com.sdex.activityrunner.intent.IntentBuilderActivity
 import com.sdex.activityrunner.preferences.AppPreferences
 import com.sdex.activityrunner.preferences.DisplayConfig
 import com.sdex.activityrunner.preferences.PreferencesBottomDialog
+import com.sdex.activityrunner.util.AppUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -35,6 +37,9 @@ class MainActivity : BaseActivity() {
 
     @Inject
     lateinit var appPreferences: AppPreferences
+
+    @Inject
+    lateinit var donatePrompt: DonatePrompt
 
     private val viewModel by viewModels<MainViewModel>()
 
@@ -118,6 +123,16 @@ class MainActivity : BaseActivity() {
                 }
         }
 
+        binding.donatePrompt.donatePromptLater.setOnClickListener {
+            donatePrompt.onLater()
+            binding.donatePrompt.root.isVisible = false
+        }
+        binding.donatePrompt.donatePromptDonate.setOnClickListener {
+            donatePrompt.onDonate()
+            binding.donatePrompt.root.isVisible = false
+            AppUtils.openLink(this, getString(R.string.donate_link))
+        }
+
         binding.progress.show()
     }
 
@@ -127,6 +142,14 @@ class MainActivity : BaseActivity() {
         // the setting may have been changed in SettingsActivity
         adapter.isCardLayoutEnabled = appPreferences.isCardLayoutEnabled
         viewModel.quickSync()
+
+        // checked here, so the prompt appears on the way back from a launched activity
+        binding.donatePrompt.root.isVisible = hasRoomForDonatePrompt() && donatePrompt.shouldShow()
+    }
+
+    private fun hasRoomForDonatePrompt(): Boolean {
+        // the card would crowd out the list on a short screen, e.g. a phone in landscape
+        return resources.configuration.screenHeightDp >= DONATE_PROMPT_MIN_SCREEN_HEIGHT_DP
     }
 
     private fun shouldScrollToTop(): Boolean {
@@ -181,6 +204,8 @@ class MainActivity : BaseActivity() {
     }
 
     companion object {
+
+        private const val DONATE_PROMPT_MIN_SCREEN_HEIGHT_DP = 480
 
         init {
             AppCompatDelegate.setCompatVectorFromResourcesEnabled(true)

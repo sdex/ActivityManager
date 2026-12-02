@@ -52,6 +52,7 @@ class ActivityLauncher @Inject constructor(
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         return try {
             context.startActivity(intent)
+            appPreferences.onActivityLaunched()
             if (appPreferences.isShowLaunchToast) {
                 Toast.makeText(context, R.string.starting_activity_intent, Toast.LENGTH_SHORT).show()
             }
@@ -76,6 +77,7 @@ class ActivityLauncher @Inject constructor(
                 name = name,
                 showMessage = appPreferences.isShowLaunchToast,
             )
+            appPreferences.onActivityLaunched()
             return
         }
         coroutineScope.launch {
@@ -97,7 +99,7 @@ class ActivityLauncher @Inject constructor(
             toast(context.getString(R.string.starting_activity, name))
         }
         when (val result = strategy.launch(context, component)) {
-            LaunchResult.Success -> Unit
+            LaunchResult.Success -> appPreferences.onActivityLaunched()
             LaunchResult.Unavailable ->
                 toast(context.getString(R.string.starting_activity_root_not_available))
 

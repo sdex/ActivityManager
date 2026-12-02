@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.sdex.activityrunner.app.launcher.AssistantBackup
@@ -84,6 +85,48 @@ class AppPreferencesImpl(context: Context) : AppPreferences {
             }
         }
     }
+
+    override val launchCounter: Int
+        get() = runBlocking { dataStore.data.first()[KEY_LAUNCH_COUNTER] ?: 0 }
+
+    override fun onActivityLaunched() {
+        coroutineScope.launch {
+            dataStore.edit { prefs ->
+                val current = prefs[KEY_LAUNCH_COUNTER] ?: 0
+                prefs[KEY_LAUNCH_COUNTER] = current + 1
+            }
+        }
+    }
+
+    override var donatePromptAnswerCount: Int
+        get() = runBlocking { dataStore.data.first()[KEY_DONATE_PROMPT_ANSWER_COUNT] ?: 0 }
+        set(value) {
+            coroutineScope.launch {
+                dataStore.edit { prefs ->
+                    prefs[KEY_DONATE_PROMPT_ANSWER_COUNT] = value
+                }
+            }
+        }
+
+    override var donatePromptAnsweredAt: Long
+        get() = runBlocking { dataStore.data.first()[KEY_DONATE_PROMPT_ANSWERED_AT] ?: 0L }
+        set(value) {
+            coroutineScope.launch {
+                dataStore.edit { prefs ->
+                    prefs[KEY_DONATE_PROMPT_ANSWERED_AT] = value
+                }
+            }
+        }
+
+    override var hasDonated: Boolean
+        get() = runBlocking { dataStore.data.first()[KEY_HAS_DONATED] ?: false }
+        set(value) {
+            coroutineScope.launch {
+                dataStore.edit { prefs ->
+                    prefs[KEY_HAS_DONATED] = value
+                }
+            }
+        }
 
     /* user preferences */
 
@@ -287,6 +330,10 @@ class AppPreferencesImpl(context: Context) : AppPreferences {
 
         val KEY_NOT_EXPORTED_DIALOG_SHOWN = booleanPreferencesKey("not_exported_dialog_shown")
         val KEY_OPEN_APP_COUNTER = intPreferencesKey("open_app_counter")
+        val KEY_LAUNCH_COUNTER = intPreferencesKey("launch_counter")
+        val KEY_DONATE_PROMPT_ANSWER_COUNT = intPreferencesKey("donate_prompt_answer_count")
+        val KEY_DONATE_PROMPT_ANSWERED_AT = longPreferencesKey("donate_prompt_answered_at")
+        val KEY_HAS_DONATED = booleanPreferencesKey("has_donated")
         val KEY_SHOW_LINE_NUMBERS = booleanPreferencesKey("show_line_numbers")
 
         val KEY_SHOW_LAUNCH_TOAST = booleanPreferencesKey("show_launch_toast")

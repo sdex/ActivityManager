@@ -9,6 +9,14 @@ interface AppPreferences {
     val displayConfig: Flow<DisplayConfig>
     var isNotExportedDialogShown: Boolean
     val appOpenCounter: Int
+    /** How many activities and intents the app has launched, shortcuts included. */
+    val launchCounter: Int
+    /** How many times the donation prompt was answered; see DonatePrompt. */
+    var donatePromptAnswerCount: Int
+    /** When the donation prompt was last answered, in epoch millis; 0 if never. */
+    var donatePromptAnsweredAt: Long
+    /** Set by the user in the settings; the app can't verify a donation. */
+    var hasDonated: Boolean
     var isShowSystemApps: Boolean
     var isShowSystemAppIndicator: Boolean
     var isShowDisabledApps: Boolean
@@ -30,4 +38,5 @@ interface AppPreferences {
     /** Persisted secure-assistant snapshot for the restore flow; set to null to clear it. */
     var assistantBackup: AssistantBackup?
     fun onAppOpened()
+    fun onActivityLaunched()
 }

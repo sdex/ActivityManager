@@ -24,6 +24,10 @@ class FakeAppPreferences(
     override val displayConfig: Flow<DisplayConfig> = displayConfigState
     override var isNotExportedDialogShown: Boolean = false
     override var appOpenCounter: Int = 0
+    override var launchCounter: Int = 0
+    override var donatePromptAnswerCount: Int = 0
+    override var donatePromptAnsweredAt: Long = 0L
+    override var hasDonated: Boolean = false
     override var isShowSystemApps: Boolean = true
     override var isShowSystemAppIndicator: Boolean = false
     override var isShowDisabledApps: Boolean = true
@@ -41,5 +45,9 @@ class FakeAppPreferences(
 
     override fun onAppOpened() {
         appOpenCounter++
+    }
+
+    override fun onActivityLaunched() {
+        launchCounter++
     }
 }

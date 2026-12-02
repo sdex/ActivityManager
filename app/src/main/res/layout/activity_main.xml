@@ -9,6 +9,10 @@
 
     <include layout="@layout/toolbar" />
 
+    <include
+        android:id="@+id/donatePrompt"
+        layout="@layout/view_donate_prompt" />
+
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/coordinator"
         android:layout_width="match_parent"
