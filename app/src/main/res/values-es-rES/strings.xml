@@ -24,6 +24,7 @@
     <string name="shortcut_icon_preset">Seleccionar desde iconos</string>
     <string name="shortcut_invert_icon_colors">Invertir colores de icono</string>
     <string name="shortcut_options">Opciones</string>
+    <!-- %1$s is a contrast ratio, for example 1.4 -->
     <string name="create_shortcut_non_exported_warning">Iniciar esta actividad requiere permisos de root</string>
     <!-- launching activity -->
     <string name="starting_activity">Iniciando actividad: %s</string>
@@ -72,7 +73,6 @@
     <string name="about_suggest_idea">Sugerir una idea</string>
     <string name="about_translation">Ayudar con la traducción</string>
     <string name="about_open_source">Librerías Open-Source</string>
-    <string name="donate_message">Si te gusta la app, por favor considera hacer una donación</string>
     <string name="donate_action_text">Donar</string>
     <string name="input_key">Clave de entrada</string>
     <string name="input_value">Valor de entrada</string>
