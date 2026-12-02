@@ -28,24 +28,10 @@ class ActivitiesListAdapter(
     @ColorInt
     private val exportedColor = activity.resolveColorAttr(android.R.attr.textColorPrimary)
     @ColorInt
-    private val permissionColor = activity.resolveColorAttr(android.R.attr.textColorHint)
-    @ColorInt
     private val notExportedColor = ContextCompat.getColor(activity, R.color.md_theme_error)
-    @ColorInt
-    private val disabledActivityColor =
-        ContextCompat.getColor(activity, R.color.disabled_activity)
 
     var application: ApplicationModel? = null
     var itemClickListener: ItemClickListener? = null
-
-    @SuppressLint("NotifyDataSetChanged")
-    var isHighlightDisabledActivities: Boolean = true
-        set(value) {
-            if (field != value) {
-                field = value
-                notifyDataSetChanged()
-            }
-        }
 
     @SuppressLint("NotifyDataSetChanged")
     var isCardLayoutEnabled: Boolean = false
@@ -81,10 +67,7 @@ class ActivitiesListAdapter(
             item = getItem(position),
             glide = glide,
             exportedColor = exportedColor,
-            permissionColor = permissionColor,
             notExportedColor = notExportedColor,
-            disabledActivityColor = disabledActivityColor,
-            highlightDisabledActivities = isHighlightDisabledActivities,
             itemClickListener = itemClickListener,
         )
     }
@@ -110,21 +93,16 @@ class ActivitiesListAdapter(
             item: ActivityModel,
             glide: RequestManager,
             @ColorInt exportedColor: Int,
-            @ColorInt permissionColor: Int,
             @ColorInt notExportedColor: Int,
-            @ColorInt disabledActivityColor: Int,
-            highlightDisabledActivities: Boolean,
             itemClickListener: ItemClickListener?,
         ) {
             binding.name.text = item.name
-            binding.name.setTextColor(
-                when {
-                    highlightDisabledActivities && !item.enabled -> disabledActivityColor
-                    !item.exported -> notExportedColor
-                    item.hasPermission -> permissionColor
-                    else -> exportedColor
-                },
-            )
+            binding.name.setTextColor(if (item.exported) exportedColor else notExportedColor)
+            val showDisabledLabel = !item.enabled
+            val showPermissionLabel = item.hasPermission
+            binding.info.isVisible = showDisabledLabel || showPermissionLabel
+            binding.disabled.isVisible = showDisabledLabel
+            binding.permission.isVisible = showPermissionLabel
             binding.packageName.text = item.componentName.shortClassName
             binding.label.text = item.label
             binding.label.isVisible = !item.label.isNullOrBlank() &&

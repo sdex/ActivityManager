@@ -1,5 +1,6 @@
 ## Unreleased
 - add icon and background color pickers for shortcut icons
+- show "Disabled" and "Permission" tags in the activity list
 
 ## 5.5.4 (11 Nov 2026)
 - show history in multiple columns on large screens (thanks @Jesse205)

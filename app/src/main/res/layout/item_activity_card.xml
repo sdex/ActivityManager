@@ -55,6 +55,41 @@
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 tools:text="com.app.package" />
 
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/info"
+                android:layout_width="match_parent"
+                android:layout_height="25dp"
+                android:paddingTop="4dp"
+                android:visibility="gone"
+                app:singleLine="true"
+                tools:visibility="visible">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/disabled"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/activity_disabled"
+                    android:textSize="12sp"
+                    app:chipBackgroundColor="@android:color/transparent"
+                    app:chipEndPadding="0dp"
+                    app:chipMinTouchTargetSize="0dp"
+                    app:chipStartPadding="0dp"
+                    app:chipSurfaceColor="@android:color/transparent" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/permission"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/activity_permission"
+                    android:textSize="12sp"
+                    app:chipBackgroundColor="@android:color/transparent"
+                    app:chipEndPadding="0dp"
+                    app:chipMinTouchTargetSize="0dp"
+                    app:chipStartPadding="0dp"
+                    app:chipSurfaceColor="@android:color/transparent" />
+
+            </com.google.android.material.chip.ChipGroup>
+
         </LinearLayout>
 
         <ImageButton

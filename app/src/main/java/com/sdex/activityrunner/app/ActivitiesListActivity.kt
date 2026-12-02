@@ -58,7 +58,6 @@ class ActivitiesListActivity : BaseActivity() {
         adapter = ActivitiesListAdapter(this).apply {
             application = item
             isCardLayoutEnabled = appPreferences.isCardLayoutEnabled
-            isHighlightDisabledActivities = appPreferences.isHighlightDisabledActivities
             itemClickListener = object : ActivitiesListAdapter.ItemClickListener {
                 override fun onItemClick(item: ActivityModel) {
                     viewModel.launchActivity(item)
@@ -137,8 +136,6 @@ class ActivitiesListActivity : BaseActivity() {
         menuInflater.inflate(R.menu.activities_list, menu)
         configureSearchView(menu)
         menu.findItem(R.id.show_not_exported).isChecked = viewModel.showNotExported
-        menu.findItem(R.id.highlight_disabled_activities).isChecked =
-            appPreferences.isHighlightDisabledActivities
         return super.onCreateOptionsMenu(menu)
     }
 
@@ -149,13 +146,6 @@ class ActivitiesListActivity : BaseActivity() {
                 viewModel.showNotExported = item.isChecked
 
                 viewModel.reloadItems(appPackageName, showNotExported = item.isChecked)
-                true
-            }
-
-            R.id.highlight_disabled_activities -> {
-                item.isChecked = !item.isChecked
-                appPreferences.isHighlightDisabledActivities = item.isChecked
-                adapter.isHighlightDisabledActivities = item.isChecked
                 true
             }
 

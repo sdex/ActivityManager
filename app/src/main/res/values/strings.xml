@@ -15,6 +15,8 @@
     <string name="application_option_open_market">Open in app market</string>
     <string name="application_disabled">Disabled</string>
     <string name="application_system">System</string>
+    <string name="activity_disabled">Disabled</string>
+    <string name="activity_permission">Permission</string>
     <!-- create shortcut -->
     <string name="shortcut_name">Label</string>
     <string name="shortcut_name_empty">Label cannot be empty</string>
@@ -69,7 +71,6 @@
     <string name="activities_list_empty_action">Show non-exported</string>
     <string name="activities_list_non_exported_show_once">Just once</string>
     <string name="activities_list_non_exported_show_always">Always show</string>
-    <string name="highlight_disabled_activities">Highlight disabled activities</string>
     <string name="activities_list_failed_loading">Failed to open \"%1$s\"</string>
     <string name="action_about">About</string>
     <string name="action_launch_intent">Intent launcher</string>
