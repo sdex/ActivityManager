@@ -26,6 +26,7 @@
     <string name="shortcut_icon_preset">Hazır simgelerden seç</string>
     <string name="shortcut_invert_icon_colors">Simge renklerini tersine çevir</string>
     <string name="shortcut_options">Seçenekler</string>
+    <!-- %1$s is a contrast ratio, for example 1.4 -->
     <string name="create_shortcut_non_exported_warning">Bu aktiviteyi başlatabilmek için root yetkisi gerekir</string>
     <!-- launching activity -->
     <string name="starting_activity">Aktivite başlatılıyor: %s</string>
@@ -51,7 +52,6 @@
     <string name="activities_list_empty_action">Dışa aktarılmayanları göster</string>
     <string name="activities_list_non_exported_show_once">Yalnızca bu seferlik</string>
     <string name="activities_list_non_exported_show_always">Her zaman göster</string>
-    <string name="highlight_disabled_activities">Devre dışı olan eylemleri vurgulayın</string>
     <string name="activities_list_failed_loading">\"%1$s\" açılamadı</string>
     <string name="action_about">Hakkında</string>
     <string name="action_launch_intent">Intent Başlatıcı</string>
@@ -85,7 +85,6 @@
     <string name="about_open_source">Açık kaynak kütüphaneler</string>
     <string name="donate_snackbar_text">@string/about_donation</string>
     <string name="donate_snackbar_action_text">@string/donate_action_text</string>
-    <string name="donate_message">Activity Manager işinizi kolaylaştırıyor ve severek kullanıyorsanız, bir teşekkür etmenin en güzel yolu küçük bir destek vermektir! Katkınız sayesinde, elinizin altındaki bu aracı canlı ve güncel tutmaya devam edebiliriz.</string>
     <string name="donate_action_text">Destek Ol</string>
     <string name="donate_negative_action_text">Bir daha sorma</string>
     <string name="input_key">Anahtarı girin</string>
