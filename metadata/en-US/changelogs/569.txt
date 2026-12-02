@@ -1,0 +1,3 @@
+- add shortcut widget without the launcher badge
+- add icon and background color pickers for shortcut icons
+- show "Disabled" and "Permission" tags in the activity list (thanks @BugeStudioTeam)

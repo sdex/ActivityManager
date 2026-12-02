@@ -1,6 +1,7 @@
-## Unreleased
+## 5.5.5 (2 Dec 2026)
+- add shortcut widget without the launcher badge
 - add icon and background color pickers for shortcut icons
-- show "Disabled" and "Permission" tags in the activity list
+- show "Disabled" and "Permission" tags in the activity list (thanks @BugeStudioTeam)
 
 ## 5.5.4 (11 Nov 2026)
 - show history in multiple columns on large screens (thanks @Jesse205)
