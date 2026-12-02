@@ -26,6 +26,7 @@
     <string name="shortcut_icon_preset">Selecione dos ícones</string>
     <string name="shortcut_invert_icon_colors">Inverter cor do ícone</string>
     <string name="shortcut_options">Opções</string>
+    <!-- %1$s is a contrast ratio, for example 1.4 -->
     <string name="create_shortcut_non_exported_warning">Uso dessa atividade requer acesso root</string>
     <!-- launching activity -->
     <string name="starting_activity">Iniciando atividade: %s</string>
@@ -73,7 +74,6 @@
     <string name="about_open_source">Bibliotecas de código livre</string>
     <string name="donate_snackbar_text">@string/about_donation</string>
     <string name="donate_snackbar_action_text">@string/donate_action_text</string>
-    <string name="donate_message">Se você está usando e gostado do Activity Manager, essa é a melhor maneira de agradecer! Ao fazer uma doação, você está apoiando e contribuindo ao desenvolvimento da ferramenta que tá sendo útil pra você.</string>
     <string name="donate_action_text">Doar</string>
     <string name="donate_negative_action_text">Não perguntar</string>
     <string name="input_key">Inserção</string>
