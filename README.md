@@ -63,7 +63,10 @@ Contributing to the project
 
 Support development
 ----------
-https://github.com/sponsors/sdex
+Activity Manager is built and maintained in my free time. If it's useful to you, you can support it with a one-time or recurring donation:
+
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/sdex)
+[![Donate using Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/sdex/donate)
 
 License
 ----------
