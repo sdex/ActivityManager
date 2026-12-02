@@ -26,6 +26,7 @@
     <string name="shortcut_icon_preset">Wybierz spośród ikon</string>
     <string name="shortcut_invert_icon_colors">Odwróć kolory ikon</string>
     <string name="shortcut_options">Opcje</string>
+    <!-- %1$s is a contrast ratio, for example 1.4 -->
     <string name="create_shortcut_non_exported_warning">Uruchamianie tej aktywności wymaga uprawnień roota</string>
     <!-- launching activity -->
     <string name="starting_activity">Rozpoczęcie aktywności: %s</string>
@@ -51,7 +52,6 @@
     <string name="activities_list_empty_action">Pokaż niewyeksportowane</string>
     <string name="activities_list_non_exported_show_once">Tylko raz</string>
     <string name="activities_list_non_exported_show_always">Zawsze pokazuj</string>
-    <string name="highlight_disabled_activities">Podświetlaj wyłączone działania</string>
     <string name="activities_list_failed_loading">Nie udało się otworzyć \"%1$s\"</string>
     <string name="action_about">O aplikacji</string>
     <string name="action_launch_intent">Launcher intencji</string>
@@ -85,7 +85,6 @@
     <string name="about_open_source">Biblioteki o otwartym kodzie źródłowym</string>
     <string name="donate_snackbar_text">@string/about_donation</string>
     <string name="donate_snackbar_action_text">@string/donate_action_text</string>
-    <string name="donate_message">Jeśli korzystasz z Activity Manager i podoba ci się, to jest to świetny sposób aby podziękować! Przekazując darowiznę, pomagasz zapewnić trwałość i stabilność działania tego narzędzia, które jest dla ciebie pomocne.</string>
     <string name="donate_action_text">Przekaż darowiznę</string>
     <string name="donate_negative_action_text">Nigdy nie pytaj</string>
     <string name="input_key">Klucz wejściowy</string>
