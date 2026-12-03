@@ -15,10 +15,16 @@
     <string name="application_option_open_market">Відкрити в магазині додатків</string>
     <string name="application_disabled">Вимкнено</string>
     <string name="application_system">Системний</string>
+    <string name="activity_disabled">Вимкнено</string>
+    <string name="activity_permission">Дозвіл</string>
     <!-- create shortcut -->
     <string name="shortcut_name">Назва</string>
     <string name="shortcut_name_empty">Мітка не може бути порожньою</string>
     <string name="shortcut_create">Створити</string>
+    <string name="shortcut_create_widget">Додати як віджет</string>
+    <string name="shortcut_widget_name">Ярлик</string>
+    <string name="shortcut_widget_description">Ярлик без значка програми</string>
+    <string name="shortcut_widget_not_supported">Ваш лаунчер не може додавати віджети таким чином</string>
     <string name="shortcut_change_icon">Змінити іконку</string>
     <string name="shortcut_set_icon_tooltip">Натисніть, щоб змінити іконку</string>
     <string name="icons_loading_error">Не вдалося завантажити іконки</string>
@@ -26,7 +32,19 @@
     <string name="shortcut_icon_preset">Виберіть з іконок</string>
     <string name="shortcut_invert_icon_colors">Інвертувати кольори іконок</string>
     <string name="shortcut_options">Опції</string>
+    <string name="shortcut_icon_color">Колір іконки</string>
+    <string name="shortcut_background_color">Колір фону</string>
+    <string name="shortcut_swap_colors">Змінити кольори</string>
+    <string name="shortcut_reset_colors">Скинути</string>
+    <string name="color_picker_presets">Пресети</string>
+    <string name="color_picker_custom">Користувацька</string>
+    <string name="color_picker_brightness">Яскравість</string>
+    <string name="color_picker_hex">Hex</string>
+    <string name="color_picker_current">Поточний</string>
+    <string name="color_picker_new">Новий</string>
+    <string name="color_picker_select">Вибрати</string>
     <!-- %1$s is a contrast ratio, for example 1.4 -->
+    <string name="color_picker_low_contrast">Низька контрастність (%1$s:1)</string>
     <string name="create_shortcut_non_exported_warning">Запуск цієї активності потребує root-доступу</string>
     <!-- launching activity -->
     <string name="starting_activity">Запуск: %s</string>
@@ -85,8 +103,11 @@
     <string name="about_open_source">Бібліотеки з відкритим кодом</string>
     <string name="donate_snackbar_text">@string/about_donation</string>
     <string name="donate_snackbar_action_text">@string/donate_action_text</string>
+    <string name="donate_message">Activity Manager безплатний та з відкритим кодом, без реклами. Якщо щось корисне для вас, пожертва – це чудовий спосіб висловити подяку та допомогти підтримувати його в належному стані.</string>
     <string name="donate_action_text">Пожертвувати</string>
     <string name="donate_negative_action_text">Ніколи не запитувати</string>
+    <string name="donate_prompt_later">Не зараз</string>
+    <string name="donate_thanks">Дякую за вашу підтримку!</string>
     <string name="input_key">Введіть ключ</string>
     <string name="input_value">Введіть значення</string>
     <string name="key">Ключ</string>
@@ -136,6 +157,8 @@
     <string name="pref_header_experimental">Експериментальний</string>
     <string name="pref_card_layout_title">Макет картки</string>
     <string name="pref_card_layout_summary">Показувати додатки та активності у вигляді карток</string>
+    <string name="pref_donated_title">Я вже пожертвував</string>
+    <string name="pref_donated_summary">Приховати нагадування про пожертву на головному екрані</string>
     <string name="pref_advanced_clear_cache_title">Очистити кеш додатка</string>
     <string name="pref_advanced_clear_cache_summary">Заново створити список встановлених додатків</string>
     <string name="pref_advanced_clear_cache_done">Кеш додатка очищено</string>
