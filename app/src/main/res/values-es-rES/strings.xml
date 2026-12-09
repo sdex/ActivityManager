@@ -3,11 +3,9 @@
     <string name="history_activity">Historial</string>
     <!-- activity options -->
     <string name="activity_option_launch_params">Lanzar actividad con parámetros</string>
-    <string name="activity_option_launch_root">Iniciar actividad con \"Root\"</string>
     <string name="activity_option_create_shortcut">Crear acceso directo</string>
     <!-- application options -->
     <string name="application_option_open">Lanzar la aplicación</string>
-    <string name="application_option_pin">Español</string>
     <string name="application_option_open_manifest">Abrir el visor del manifiesto</string>
     <string name="application_option_open_info">Abrir informacione la aplicación</string>
     <string name="application_option_open_market">Abrir en el App Market</string>
@@ -61,11 +59,11 @@
     <string name="launch_param_extras">Extras</string>
     <string name="launch_param_extras_add">Añadir extra</string>
     <string name="launch_param_categories">Categorías</string>
-    <string name="launch_param_flags">Banderas</string>
+    <string name="launch_param_flags">Flags</string>
     <string name="save_to_history">Guardar en historial</string>
     <string name="item_history_has_extras">Extras</string>
     <string name="item_history_has_categories">Categorías</string>
-    <string name="item_history_has_flags">Banderas</string>
+    <string name="item_history_has_flags">Flags</string>
     <string name="about_donation">Apoya el desarrollo</string>
     <string name="about_source_code">Código fuente</string>
     <string name="about_version">Versión</string>
@@ -88,7 +86,7 @@
     <string name="history_item_dialog_add_shortcut">Crear acceso directo</string>
     <string name="history_item_dialog_export_uri">Exportar como URI</string>
     <string name="history_item_dialog_export_shell">Exportar como comando de shell</string>
-    <string name="yes">Si</string>
+    <string name="yes">Sí</string>
     <string name="dialog_add_extra_title">Añadir extra</string>
     <string name="dialog_add_extra_key_empty">La clave no puede estar vacía</string>
     <string name="dialog_add_extra_value_empty">El valor no puede estar vacío</string>
@@ -108,26 +106,13 @@
     <string name="pref_advanced_not_exported_title">Mostrar actividades no exportadas</string>
     <string name="pref_advanced_not_exported_summary">Se puede ejecutar sólo usando root</string>
     <string name="pref_header_root">Root</string>
-    <string name="pref_root_config_summary">Customize the \'su\' executable used to launch activities with root</string>
-    <string name="pref_intercept_intents_title">Intercept intents</string>
-    <string name="pref_intercept_intents_summary">Show Activity Manager in the system share and open dialogs to inspect incoming intents</string>
-    <string name="pref_advanced_clear_cache_summary">Rebuild the list of installed apps from scratch</string>
     <!-- intent analyzer, the labels that name an Android API field live in strings_common.xml -->
     <string name="analyzer_section_general">General</string>
-    <string name="analyzer_section_handlers">Handlers</string>
     <string-array name="pref_appearance_theme_list_titles">
         <item>Sistema</item>
         <item>Claro</item>
         <item>Oscuro</item>
     </string-array>
-    <plurals name="history_records">
-        <item quantity="one">%d registros</item>
-        <item quantity="other">%d registros</item>
-    </plurals>
-    <plurals name="activities_count">
-        <item quantity="one">%d Actividad</item>
-        <item quantity="other">%d actividades</item>
-    </plurals>
     <!-- manifest viewer -->
     <string name="manifest_viewer_export">Exportar</string>
     <string name="manifest_viewer_help">Ayuda</string>
