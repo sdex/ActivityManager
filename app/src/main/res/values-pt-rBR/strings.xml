@@ -3,7 +3,7 @@
     <string name="history_activity">Histórico</string>
     <!-- activity options -->
     <string name="activity_option_launch_params">Iniciar atividade com parâmetros</string>
-    <string name="activity_option_launch_root">Iniciar atividade com root</string>
+    <string name="activity_option_launch_root">Iniciar com root ou Shizuku</string>
     <string name="activity_option_create_shortcut">Criar atalho</string>
     <!-- application options -->
     <string name="application_option_open">Iniciar aplicativo</string>
@@ -38,7 +38,7 @@
     <string name="starting_activity_root_error">Falha ao iniciar a atividade via root</string>
     <string name="starting_activity_root_not_available">Root não está disponível ou a permissão não foi concedida</string>
     <!-- Shizuku method setup wizard -->
-    <string name="activities_list_empty_text">Existem atividades não exportáveis</string>
+    <string name="activities_list_empty_text">Não há atividades exportadas</string>
     <string name="activities_list_empty_action">Mostrar não exportáveis</string>
     <string name="activities_list_non_exported_show_once">Apenas uma vez</string>
     <string name="activities_list_non_exported_show_always">Mostrar sempre</string>
@@ -60,11 +60,11 @@
     <string name="launch_param_extras">Adicional</string>
     <string name="launch_param_extras_add">+ Adicionar extra</string>
     <string name="launch_param_categories">Categorias</string>
-    <string name="launch_param_flags">Funções adicionais</string>
+    <string name="launch_param_flags">Flags</string>
     <string name="save_to_history">Salvar no histórico</string>
     <string name="item_history_has_extras">Adicional</string>
     <string name="item_history_has_categories">Categorias</string>
-    <string name="item_history_has_flags">Funções adicionais</string>
+    <string name="item_history_has_flags">Flags</string>
     <string name="about_donation">Apoie o desenvolvimento</string>
     <string name="about_source_code">Código fonte</string>
     <string name="about_version">Versão</string>
@@ -76,11 +76,11 @@
     <string name="donate_snackbar_action_text">@string/donate_action_text</string>
     <string name="donate_action_text">Doar</string>
     <string name="donate_negative_action_text">Não perguntar</string>
-    <string name="input_key">Inserção</string>
+    <string name="input_key">Chave de entrada</string>
     <string name="input_value">Valor de entrada</string>
-    <string name="key">Tecla</string>
+    <string name="key">Chave</string>
     <string name="value">Valor</string>
-    <string name="type_array">Variável</string>
+    <string name="type_array">Array</string>
     <!-- history -->
     <string name="history_empty_text">Nenhum conteúdo disponível</string>
     <string name="history_empty_action">Executar algumas intenções</string>
@@ -117,14 +117,6 @@
         <item>Claro</item>
         <item>Escuro</item>
     </string-array>
-    <plurals name="history_records">
-        <item quantity="one">%d registro</item>
-        <item quantity="other">%d registros</item>
-    </plurals>
-    <plurals name="activities_count">
-        <item quantity="one">%d atividade</item>
-        <item quantity="other">%d atividades</item>
-    </plurals>
     <!-- manifest viewer -->
     <string name="manifest_viewer_export">Exportar</string>
     <string name="manifest_viewer_help">Ajuda</string>
@@ -143,5 +135,5 @@
     <string name="filter_system_apps_title">Apps do sistema</string>
     <string name="filter_disabled_apps_title">Apps desativados</string>
     <string name="filter_toggle_show">Mostrar</string>
-    <string name="filter_toggle_label">Indicador</string>
+    <string name="filter_toggle_label">Rótulo</string>
 </resources>
