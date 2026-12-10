@@ -43,7 +43,6 @@
     <string name="color_picker_current">Current</string>
     <string name="color_picker_new">New</string>
     <string name="color_picker_select">Select</string>
-    <!-- %1$s is a contrast ratio, for example 1.4 -->
     <string name="color_picker_low_contrast">Low contrast (%1$s:1)</string>
     <string name="create_shortcut_non_exported_warning">Launching this activity requires root permission</string>
     <!-- launching activity -->
