@@ -81,12 +81,21 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/activity_permission"
+                    android:textColor="?attr/colorTertiary"
                     android:textSize="12sp"
                     app:chipBackgroundColor="@android:color/transparent"
                     app:chipEndPadding="0dp"
+                    app:chipIcon="@drawable/ic_lock"
+                    app:chipIconSize="14dp"
+                    app:chipIconTint="?attr/colorTertiary"
+                    app:chipIconVisible="true"
                     app:chipMinTouchTargetSize="0dp"
                     app:chipStartPadding="0dp"
-                    app:chipSurfaceColor="@android:color/transparent" />
+                    app:chipStrokeColor="?attr/colorTertiary"
+                    app:chipSurfaceColor="@android:color/transparent"
+                    app:iconEndPadding="0dp"
+                    app:iconStartPadding="6dp"
+                    app:textStartPadding="4dp" />
 
             </com.google.android.material.chip.ChipGroup>
 
