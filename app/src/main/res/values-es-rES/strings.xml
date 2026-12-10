@@ -22,7 +22,6 @@
     <string name="shortcut_icon_preset">Seleccionar desde iconos</string>
     <string name="shortcut_invert_icon_colors">Invertir colores de icono</string>
     <string name="shortcut_options">Opciones</string>
-    <!-- %1$s is a contrast ratio, for example 1.4 -->
     <string name="create_shortcut_non_exported_warning">Iniciar esta actividad requiere permisos de root</string>
     <!-- launching activity -->
     <string name="starting_activity">Iniciando actividad: %s</string>
@@ -113,6 +112,14 @@
         <item>Claro</item>
         <item>Oscuro</item>
     </string-array>
+    <plurals name="history_records">
+        <item quantity="one">%d registro</item>
+        <item quantity="other">%d registros</item>
+    </plurals>
+    <plurals name="activities_count">
+        <item quantity="one">%d actividad</item>
+        <item quantity="other">%d actividades</item>
+    </plurals>
     <!-- manifest viewer -->
     <string name="manifest_viewer_export">Exportar</string>
     <string name="manifest_viewer_help">Ayuda</string>
