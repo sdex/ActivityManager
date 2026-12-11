@@ -22,6 +22,11 @@
         app:showAsAction="ifRoom" />
 
     <item
+        android:id="@+id/action_advanced_search"
+        android:title="@string/advanced_search_title"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_about"
         android:title="@string/action_about"
         app:showAsAction="never" />

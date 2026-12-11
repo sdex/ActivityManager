@@ -214,4 +214,26 @@
     <string name="filter_disabled_apps_title">Disabled applications</string>
     <string name="filter_toggle_show">Show</string>
     <string name="filter_toggle_label">Label</string>
+    <!-- advanced search -->
+    <string name="advanced_search_title">Advanced search</string>
+    <string name="advanced_search_back">Back</string>
+    <string name="advanced_search_clear">Clear</string>
+    <string name="advanced_search_options">Options</string>
+    <string name="advanced_search_index_message">Load the activities of all installed apps into memory to search through them. It can take a while.</string>
+    <string name="advanced_search_index_low_memory">The index was removed to free up memory. Index the apps again to continue.</string>
+    <string name="advanced_search_index_failed">Failed to index the apps</string>
+    <string name="advanced_search_index_action">Index all apps</string>
+    <string name="advanced_search_reindex">Index again</string>
+    <string name="advanced_search_indexing">Indexing apps…</string>
+    <string name="advanced_search_query_hint">Search</string>
+    <string name="advanced_search_fields">Search in</string>
+    <string name="advanced_search_field_activity">Activity</string>
+    <string name="advanced_search_field_label">Label</string>
+    <string name="advanced_search_field_application">Application</string>
+    <string name="advanced_search_exported">Exported</string>
+    <string name="advanced_search_enabled">Enabled</string>
+    <string name="advanced_search_system_app">System application</string>
+    <string name="advanced_search_has_permission">Requires permission</string>
+    <string name="advanced_search_permission_hint">Permission or its part</string>
+    <string name="advanced_search_no_results">Nothing found</string>
 </resources>
