@@ -143,4 +143,5 @@
     <string name="filter_disabled_apps_title">Apps desativados</string>
     <string name="filter_toggle_show">Mostrar</string>
     <string name="filter_toggle_label">Rótulo</string>
+    <!-- advanced search -->
 </resources>
