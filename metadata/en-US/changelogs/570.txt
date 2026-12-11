@@ -1,0 +1,2 @@
+- add search for activities across all apps
+- distinguish the "Permission" tag with a lock icon and its own color
