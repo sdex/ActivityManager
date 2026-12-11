@@ -1,5 +1,6 @@
 package com.sdex.activityrunner.util
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -49,15 +50,15 @@ class PackageInfoProviderImpl(
     }
 
     override fun getActivities(packageName: String): List<ActivityModel> {
-        val packageInfo = getPackageInfo(packageName)
-        val applicationInfo = packageInfo.applicationInfo
-            ?: return emptyList()
-        val activityInfos = if (applicationInfo.enabled) {
-            packageInfo.activities
-        } else {
-            getPackageArchiveInfo(packageManager, packageName).activities
+        val packageInfo = try {
+            getPackageInfo(packageName, PackageManager.GET_ACTIVITIES)
+        } catch (_: Exception) {
+            // the system could not list them, e.g. too many for one call
+            val archiveInfo = getPackageArchiveInfo(packageManager, packageName)
+            val isAppEnabled = archiveInfo.applicationInfo?.enabled == true
+            return archiveInfo.activities.toActivityModels { isAppEnabled && it.isEnabledNow() }
         }
-        return activityInfos.toActivityModels()
+        return getActivities(packageInfo)
     }
 
     override fun getAllActivities(packageName: String): List<ActivityModel> = try {
@@ -65,11 +66,11 @@ class PackageInfoProviderImpl(
         val allActivities = getPackageInfo(
             packageName,
             PackageManager.GET_ACTIVITIES or PackageManager.MATCH_DISABLED_COMPONENTS,
-        ).activities.toActivityModels()
+        ).activities
         val enabledActivities = getPackageInfo(packageName, PackageManager.GET_ACTIVITIES)
             .activities.orEmpty()
             .mapTo(HashSet()) { it.name }
-        allActivities.map { it.copy(enabled = it.className in enabledActivities) }
+        allActivities.toActivityModels { it.name in enabledActivities }
     } catch (e: Exception) {
         Timber.w(e, "Failed to get all activities: $packageName")
         getActivities(packageName)
@@ -78,12 +79,15 @@ class PackageInfoProviderImpl(
     fun getActivities(packageInfo: PackageInfo): List<ActivityModel> {
         val applicationInfo = packageInfo.applicationInfo
             ?: return emptyList()
-        val activityInfos = if (applicationInfo.enabled) {
-            packageInfo.activities
+        return if (applicationInfo.enabled) {
+            // the system leaves out disabled activities, so the rest are enabled,
+            // whatever the manifest declares
+            packageInfo.activities.toActivityModels { true }
         } else {
-            getPackageArchiveInfo(packageManager, packageInfo.packageName).activities
+            // the system lists none for a disabled app, and none of them can run
+            getPackageArchiveInfo(packageManager, packageInfo.packageName)
+                .activities.toActivityModels { false }
         }
-        return activityInfos.toActivityModels()
     }
 
     override fun getInstalledPackages(): List<String> {
@@ -193,11 +197,27 @@ class PackageInfoProviderImpl(
 
     private fun isAndroidT() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
 
-    /** Some applications have the same activity listed more than once, the lists need unique ones. */
-    private fun Array<ActivityInfo>?.toActivityModels(): List<ActivityModel> =
-        orEmpty().distinctBy { it.name }.map { it.toActivityModel() }
+    /**
+     * Some applications have the same activity listed more than once, the lists need unique ones.
+     */
+    private fun Array<ActivityInfo>?.toActivityModels(
+        isEnabled: (ActivityInfo) -> Boolean,
+    ): List<ActivityModel> =
+        orEmpty().distinctBy { it.name }.map { it.toActivityModel(isEnabled(it)) }
 
-    private fun ActivityInfo.toActivityModel() = ActivityModel(
+    /** The state of an activity of an enabled app, for one the system did not list itself. */
+    private fun ActivityInfo.isEnabledNow(): Boolean = try {
+        when (packageManager.getComponentEnabledSetting(ComponentName(packageName, name))) {
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+            PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> enabled
+            else -> false
+        }
+    } catch (e: Exception) {
+        Timber.w(e, "Failed to get the state of $packageName/$name")
+        enabled
+    }
+
+    private fun ActivityInfo.toActivityModel(enabled: Boolean) = ActivityModel(
         name = name.split(".").last(),
         packageName = packageName,
         className = name,

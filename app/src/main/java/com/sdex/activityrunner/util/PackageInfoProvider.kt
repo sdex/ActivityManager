@@ -10,11 +10,6 @@ interface PackageInfoProvider {
     fun getInstalledPackages(): List<String>
     fun getApplication(packageName: String): ApplicationModel?
     fun getActivities(packageName: String): List<ActivityModel>
-
-    /**
-     * Unlike [getActivities], includes disabled activities. [ActivityModel.enabled] is the actual
-     * state rather than the one declared in the manifest.
-     */
     fun getAllActivities(packageName: String): List<ActivityModel> = getActivities(packageName)
     fun getPackageInfo(packageName: String): PackageInfo
     fun getResourcesForApplication(packageName: String): Resources
