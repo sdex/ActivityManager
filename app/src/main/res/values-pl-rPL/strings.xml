@@ -3,7 +3,7 @@
     <string name="history_activity">Historia</string>
     <!-- activity options -->
     <string name="activity_option_launch_params">Uruchom aktywność z parametrami</string>
-    <string name="activity_option_launch_root">Uruchom aktywność jako root</string>
+    <string name="activity_option_launch_root">Uruchom przez roota lub Shizuku</string>
     <string name="activity_option_create_shortcut">Utwórz skrót</string>
     <!-- application options -->
     <string name="application_option_open">Uruchom aplikację</string>
@@ -15,10 +15,16 @@
     <string name="application_option_open_market">Otwórz w sklepie aplikacji</string>
     <string name="application_disabled">Wyłączono</string>
     <string name="application_system">Systemowa</string>
+    <string name="activity_disabled">Wyłączono</string>
+    <string name="activity_permission">Uprawnienia</string>
     <!-- create shortcut -->
     <string name="shortcut_name">Etykieta</string>
     <string name="shortcut_name_empty">Etykieta nie może być pusta</string>
     <string name="shortcut_create">Utwórz</string>
+    <string name="shortcut_create_widget">Dodaj jako widżet</string>
+    <string name="shortcut_widget_name">Skrót</string>
+    <string name="shortcut_widget_description">Skrót bez odznaki aplikacji</string>
+    <string name="shortcut_widget_not_supported">Twój launcher nie może dodawać widżetów w ten sposób</string>
     <string name="shortcut_change_icon">Zmień ikonę</string>
     <string name="shortcut_set_icon_tooltip">Dotknij, aby zmienić ikonę</string>
     <string name="icons_loading_error">Nie udało się załadować ikon</string>
@@ -26,6 +32,19 @@
     <string name="shortcut_icon_preset">Wybierz spośród ikon</string>
     <string name="shortcut_invert_icon_colors">Odwróć kolory ikon</string>
     <string name="shortcut_options">Opcje</string>
+    <string name="shortcut_icon_color">Kolor ikony</string>
+    <string name="shortcut_background_color">Kolor tła</string>
+    <string name="shortcut_swap_colors">Zamień kolory</string>
+    <string name="shortcut_reset_colors">Zresetuj</string>
+    <string name="color_picker_presets">Szablony</string>
+    <string name="color_picker_custom">Dowolne</string>
+    <string name="color_picker_brightness">Jasność</string>
+    <string name="color_picker_hex">Szesnastkowy</string>
+    <string name="color_picker_current">Obecny</string>
+    <string name="color_picker_new">Nowy</string>
+    <string name="color_picker_select">Wybierz</string>
+    <!-- %1$s is a contrast ratio, for example 1.4 -->
+    <string name="color_picker_low_contrast">Niski kontrast (%1$s:1)</string>
     <string name="create_shortcut_non_exported_warning">Uruchamianie tej aktywności wymaga uprawnień roota</string>
     <!-- launching activity -->
     <string name="starting_activity">Rozpoczęcie aktywności: %s</string>
@@ -84,14 +103,16 @@
     <string name="about_open_source">Biblioteki o otwartym kodzie źródłowym</string>
     <string name="donate_snackbar_text">@string/about_donation</string>
     <string name="donate_snackbar_action_text">@string/donate_action_text</string>
-    <string name="donate_message">Jeśli korzystasz z Activity Manager i podoba ci się, to jest to świetny sposób aby podziękować! Przekazując darowiznę, pomagasz zapewnić trwałość i stabilność działania tego narzędzia, które jest dla ciebie pomocne.</string>
+    <string name="donate_message">Aplikacja Activity Manager jest darmowa, oparta na licencji otwarto-źródłowej i nie zawiera reklam. Jeśli uznasz ją za przydatną, darowizna to świetny sposób, by podziękować za jej stworzenie i wesprzeć dalsze prace nad jej utrzymaniem.</string>
     <string name="donate_action_text">Przekaż darowiznę</string>
     <string name="donate_negative_action_text">Nigdy nie pytaj</string>
+    <string name="donate_prompt_later">Nie teraz</string>
+    <string name="donate_thanks">Dziękujemy za Twoje wsparcie!</string>
     <string name="input_key">Klucz wejściowy</string>
     <string name="input_value">Wartość wejściowa</string>
     <string name="key">Klucz</string>
     <string name="value">Wartość</string>
-    <string name="type_array">Układ</string>
+    <string name="type_array">Tablica</string>
     <!-- history -->
     <string name="history_empty_text">Nie ma nic do pokazania</string>
     <string name="history_empty_action">Uruchum jakieś intencje</string>
@@ -128,6 +149,7 @@
     <string name="pref_header_launch">Uruchom</string>
     <string name="pref_launch_toast_title">Pokazuj komunikat startowy</string>
     <string name="pref_launch_toast_summary">Wyświetlaj komunikat podczas uruchamiania aktywności</string>
+    <string name="pref_header_root">Root</string>
     <string name="pref_root_config_summary">Dostosuj plik wykonywalny „su” używany do uruchamiania aktywności z uprawnieniami roota</string>
     <string name="pref_header_intent">Intencje</string>
     <string name="pref_intercept_intents_title">Przechwyć intencje</string>
@@ -135,6 +157,8 @@
     <string name="pref_header_experimental">Eksperymentalne</string>
     <string name="pref_card_layout_title">Układ kart</string>
     <string name="pref_card_layout_summary">Pokazuj aplikacje i aktywności jako karty</string>
+    <string name="pref_donated_title">Darowizna została już przekazana</string>
+    <string name="pref_donated_summary">Ukryj przypomnienie o darowiźnie na ekranie głównym</string>
     <string name="pref_advanced_clear_cache_title">Usuń pliki pamięci podręcznej</string>
     <string name="pref_advanced_clear_cache_summary">Przebuduj listę zainstalowanych aplikacji od podstaw</string>
     <string name="pref_advanced_clear_cache_done">Wyczyszczono pamięć podręczną</string>
