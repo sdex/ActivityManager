@@ -1,3 +1,7 @@
+## 5.6.0 (11 Dec 2026)
+- add search for activities across all apps
+- distinguish the "Permission" tag with a lock icon and its own color
+
 ## 5.5.5 (2 Dec 2026)
 - add shortcut widget without the launcher badge
 - add icon and background color pickers for shortcut icons
