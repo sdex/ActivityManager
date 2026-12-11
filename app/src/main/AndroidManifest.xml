@@ -166,7 +166,7 @@
 
         <activity
             android:name=".search.ui.AdvancedSearchActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/advanced_search_title"
             android:windowSoftInputMode="adjustResize" />
 
