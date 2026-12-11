@@ -14,6 +14,7 @@ import com.sdex.activityrunner.onboarding.DefaultShizukuSetupChecker
 import com.sdex.activityrunner.onboarding.ShizukuSetupChecker
 import com.sdex.activityrunner.preferences.AppPreferences
 import com.sdex.activityrunner.preferences.AppPreferencesImpl
+import com.sdex.activityrunner.search.index.ActivitiesCache
 import com.sdex.activityrunner.util.ApplicationsLoader
 import com.sdex.activityrunner.util.PackageInfoProvider
 import dagger.Module
@@ -85,4 +86,19 @@ object AppModule {
         preferences = preferences,
         environmentInfoProvider = environmentInfoProvider,
     )
+
+    @Provides
+    @Singleton
+    fun provideActivitiesCache(
+        @ApplicationContext context: Context,
+        packageInfoProvider: PackageInfoProvider,
+        cacheRepository: CacheRepository,
+        coroutineScope: CoroutineScope,
+        @IoDispatcher ioDispatcher: CoroutineDispatcher,
+    ) = ActivitiesCache(
+        packageInfoProvider = packageInfoProvider,
+        cacheRepository = cacheRepository,
+        appScope = coroutineScope,
+        ioDispatcher = ioDispatcher,
+    ).also { context.registerComponentCallbacks(it) }
 }

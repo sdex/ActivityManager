@@ -27,6 +27,8 @@
 
     <string name="app_info_activities_number" translatable="false">%1$s • %2$d exported</string>
 
+    <string name="advanced_search_indexing_progress" translatable="false">%1$d / %2$d</string>
+
     <string name="analyzer_clip_item" translatable="false">Item %1$d • %2$s</string>
     <string name="analyzer_section_count" translatable="false">%1$s (%2$d)</string>
     <string name="analyzer_label_html" translatable="false">HTML</string>

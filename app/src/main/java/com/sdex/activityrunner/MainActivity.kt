@@ -27,6 +27,7 @@ import com.sdex.activityrunner.intent.IntentBuilderActivity
 import com.sdex.activityrunner.preferences.AppPreferences
 import com.sdex.activityrunner.preferences.DisplayConfig
 import com.sdex.activityrunner.preferences.PreferencesBottomDialog
+import com.sdex.activityrunner.search.ui.AdvancedSearchActivity
 import com.sdex.activityrunner.util.AppUtils
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -71,6 +72,11 @@ class MainActivity : BaseActivity() {
 
                         R.id.action_launch_intent -> {
                             IntentBuilderActivity.start(this@MainActivity, null)
+                            true
+                        }
+
+                        R.id.action_advanced_search -> {
+                            AdvancedSearchActivity.start(this@MainActivity)
                             true
                         }
 

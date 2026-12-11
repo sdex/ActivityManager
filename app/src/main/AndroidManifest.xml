@@ -165,6 +165,12 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".search.ui.AdvancedSearchActivity"
+            android:exported="false"
+            android:label="@string/advanced_search_title"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".shortcut.CreateShortcutActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

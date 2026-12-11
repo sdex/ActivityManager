@@ -57,7 +57,22 @@ class PackageInfoProviderImpl(
         } else {
             getPackageArchiveInfo(packageManager, packageName).activities
         }
-        return activityInfos?.map { it.toActivityModel() } ?: emptyList()
+        return activityInfos.toActivityModels()
+    }
+
+    override fun getAllActivities(packageName: String): List<ActivityModel> = try {
+        // without the flag the system leaves out everything that is disabled
+        val allActivities = getPackageInfo(
+            packageName,
+            PackageManager.GET_ACTIVITIES or PackageManager.MATCH_DISABLED_COMPONENTS,
+        ).activities.toActivityModels()
+        val enabledActivities = getPackageInfo(packageName, PackageManager.GET_ACTIVITIES)
+            .activities.orEmpty()
+            .mapTo(HashSet()) { it.name }
+        allActivities.map { it.copy(enabled = it.className in enabledActivities) }
+    } catch (e: Exception) {
+        Timber.w(e, "Failed to get all activities: $packageName")
+        getActivities(packageName)
     }
 
     fun getActivities(packageInfo: PackageInfo): List<ActivityModel> {
@@ -68,7 +83,7 @@ class PackageInfoProviderImpl(
         } else {
             getPackageArchiveInfo(packageManager, packageInfo.packageName).activities
         }
-        return activityInfos?.map { it.toActivityModel() } ?: emptyList()
+        return activityInfos.toActivityModels()
     }
 
     override fun getInstalledPackages(): List<String> {
@@ -95,18 +110,21 @@ class PackageInfoProviderImpl(
 
     override fun getPackageInfo(packageName: String): PackageInfo {
         return try {
-            if (isAndroidT()) {
-                packageManager.getPackageInfo(
-                    packageName,
-                    PackageManager.PackageInfoFlags.of(PackageManager.GET_ACTIVITIES.toLong()),
-                )
-            } else {
-                packageManager.getPackageInfo(packageName, PackageManager.GET_ACTIVITIES)
-            }
+            getPackageInfo(packageName, PackageManager.GET_ACTIVITIES)
         } catch (_: Exception) {
             getPackageArchiveInfo(packageManager, packageName)
         }
     }
+
+    private fun getPackageInfo(packageName: String, flags: Int): PackageInfo =
+        if (isAndroidT()) {
+            packageManager.getPackageInfo(
+                packageName,
+                PackageManager.PackageInfoFlags.of(flags.toLong()),
+            )
+        } else {
+            packageManager.getPackageInfo(packageName, flags)
+        }
 
     fun getPublicSourceDir(packageName: String): String? {
         val packageInfo = getPackageInfo(packageName)
@@ -174,6 +192,10 @@ class PackageInfoProviderImpl(
     }
 
     private fun isAndroidT() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+
+    /** Some applications have the same activity listed more than once, the lists need unique ones. */
+    private fun Array<ActivityInfo>?.toActivityModels(): List<ActivityModel> =
+        orEmpty().distinctBy { it.name }.map { it.toActivityModel() }
 
     private fun ActivityInfo.toActivityModel() = ActivityModel(
         name = name.split(".").last(),
