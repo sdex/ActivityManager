@@ -43,7 +43,6 @@
     <string name="color_picker_current">Поточний</string>
     <string name="color_picker_new">Новий</string>
     <string name="color_picker_select">Вибрати</string>
-    <!-- %1$s is a contrast ratio, for example 1.4 -->
     <string name="color_picker_low_contrast">Низька контрастність (%1$s:1)</string>
     <string name="create_shortcut_non_exported_warning">Запуск цієї активності потребує root-доступу</string>
     <!-- launching activity -->
@@ -218,4 +217,5 @@
     <string name="filter_disabled_apps_title">Вимкнені додатки</string>
     <string name="filter_toggle_show">Показувати</string>
     <string name="filter_toggle_label">Мітка</string>
+    <!-- advanced search -->
 </resources>

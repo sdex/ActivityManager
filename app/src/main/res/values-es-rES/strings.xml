@@ -127,4 +127,5 @@
     <string name="manifest_viewer_search">Buscar</string>
     <string name="manifest_viewer_search_hint">Buscar palabra clave</string>
     <!-- filter -->
+    <!-- advanced search -->
 </resources>
