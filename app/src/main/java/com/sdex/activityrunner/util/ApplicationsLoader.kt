@@ -43,8 +43,9 @@ class ApplicationsLoader(
         return (syncTrigger != null)
     }
 
-    suspend fun sync() {
-        val syncPlan = getSyncPlan()
+    suspend fun sync() = sync(getSyncPlan())
+
+    private suspend fun sync(syncPlan: SyncPlan) {
         Timber.d("Sync: $syncPlan")
 
         val targetPackages = syncPlan.targetPackages
@@ -87,7 +88,9 @@ class ApplicationsLoader(
         cacheRepository.clean()
         preferences.lastSequenceNumber = -1
         preferences.lastBootCount = -1
-        sync()
+        // Ask for the full plan directly: the preferences are written in the background,
+        // so reading them back here can still return the values from before the reset.
+        sync(getFullSyncPlan())
 
         // apps that are no longer installed are simply not restored
         val restored = pinned.count { (packageName, pinnedAt) ->
@@ -98,22 +101,13 @@ class ApplicationsLoader(
 
     private fun getSyncPlan(): SyncPlan {
         if (!isQuickSyncSupported) {
-            return SyncPlan(targetPackages = null, syncState = null)
+            return getFullSyncPlan()
         }
 
         val lastSequenceNumber = preferences.lastSequenceNumber
         val currentBootCount = environmentInfoProvider.bootCount
         if (lastSequenceNumber == -1 || currentBootCount != preferences.lastBootCount) {
-            // Sequence numbers reset to 0 whenever the device reboots.
-            val currentSequenceNumber = packageInfoProvider.getChangedPackages(0)
-                ?.sequenceNumber ?: 0
-            return SyncPlan(
-                targetPackages = null,
-                syncState = SyncState(
-                    bootCount = currentBootCount,
-                    sequenceNumber = currentSequenceNumber,
-                ),
-            )
+            return getFullSyncPlan()
         }
 
         val changedPackages = packageInfoProvider.getChangedPackages(lastSequenceNumber)
@@ -125,6 +119,23 @@ class ApplicationsLoader(
                     sequenceNumber = it.sequenceNumber,
                 )
             },
+        )
+    }
+
+    private fun getFullSyncPlan(): SyncPlan {
+        if (!isQuickSyncSupported) {
+            return SyncPlan(targetPackages = null, syncState = null)
+        }
+
+        // Sequence numbers reset to 0 whenever the device reboots.
+        val currentSequenceNumber = packageInfoProvider.getChangedPackages(0)
+            ?.sequenceNumber ?: 0
+        return SyncPlan(
+            targetPackages = null,
+            syncState = SyncState(
+                bootCount = environmentInfoProvider.bootCount,
+                sequenceNumber = currentSequenceNumber,
+            ),
         )
     }
 
