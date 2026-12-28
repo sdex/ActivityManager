@@ -8,6 +8,7 @@ import com.sdex.activityrunner.app.ActivityModel
 import com.sdex.activityrunner.commons.platform.EnvironmentInfoProvider
 import com.sdex.activityrunner.db.cache.ApplicationModel
 import com.sdex.activityrunner.db.cache.CacheRepository
+import com.sdex.activityrunner.preferences.AppPreferences
 import com.sdex.activityrunner.preferences.FakeAppPreferences
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
@@ -390,6 +391,33 @@ class ApplicationsLoaderTest {
     }
 
     @Test
+    fun `rebuildCache performs a full sync while the preferences still return old values`() =
+        runTest {
+            val changed = app("com.test.changed")
+            val unchanged = app("com.test.unchanged")
+            val repository = FakeCacheRepository()
+            val provider = FakePackageInfoProvider(
+                installedPackages = listOf(changed.packageName, unchanged.packageName),
+                applications = mapOf(
+                    changed.packageName to changed,
+                    unchanged.packageName to unchanged,
+                ),
+                changedPackages = mapOf(
+                    0 to ChangedPackages(11, listOf(changed.packageName)),
+                    10 to ChangedPackages(11, listOf(changed.packageName)),
+                ),
+            )
+
+            loader(
+                cacheRepository = repository,
+                preferences = PendingWritesPreferences(lastSequenceNumber = 10, lastBootCount = 3),
+                packageInfoProvider = provider,
+            ).rebuildCache()
+
+            assertThat(repository.upsertedModels.single()).isEqualTo(listOf(changed, unchanged))
+        }
+
+    @Test
     fun `rebuildCache restores pinned apps after the sync`() = runTest {
         val pinned = app("com.test.pinned", pinnedAt = 42)
         val plain = app("com.test.plain")
@@ -415,7 +443,7 @@ class ApplicationsLoaderTest {
     private fun loader(
         cacheRepository: FakeCacheRepository = FakeCacheRepository(),
         packageInfoProvider: FakePackageInfoProvider = FakePackageInfoProvider(),
-        preferences: FakeAppPreferences = FakeAppPreferences(
+        preferences: AppPreferences = FakeAppPreferences(
             lastSequenceNumber = 10,
             lastBootCount = 3,
         ),
@@ -454,6 +482,17 @@ class ApplicationsLoaderTest {
         installerPackage = installerPackage,
         pinnedAt = pinnedAt,
     )
+
+    /** The real preferences are written in the background; here the writes never land. */
+    private class PendingWritesPreferences(
+        lastSequenceNumber: Int,
+        lastBootCount: Int,
+    ) : AppPreferences by FakeAppPreferences() {
+        override var lastSequenceNumber: Int = lastSequenceNumber
+            set(_) = Unit
+        override var lastBootCount: Int = lastBootCount
+            set(_) = Unit
+    }
 
     private class FakeCacheRepository(
         private val applications: List<ApplicationModel> = emptyList(),
