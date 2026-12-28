@@ -32,8 +32,8 @@ android {
         applicationId = "com.activitymanager"
         minSdk = 23
         targetSdk = 36
-        versionCode = 570
-        versionName = "5.6.0"
+        versionCode = 571
+        versionName = "5.6.1"
 
         project.findProperty("newVersionCode")?.toString()?.toIntOrNull()?.let {
             versionCode = it

@@ -1,0 +1,3 @@
+- fix the "Disabled" tag not matching the real state of an activity
+- fix apps missing from the list after rebuilding the cache
+- update translations

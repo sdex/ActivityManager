@@ -1,3 +1,8 @@
+## 5.6.1 (28 Dec 2026)
+- fix the "Disabled" tag not matching the real state of an activity
+- fix apps missing from the list after rebuilding the cache (thanks @ccates83)
+- update translations
+
 ## 5.6.0 (11 Dec 2026)
 - add search for activities across all apps
 - distinguish the "Permission" tag with a lock icon and its own color
