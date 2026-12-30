@@ -37,12 +37,12 @@ class LaunchParamsToShellCommandConverter(
             launchParams.action
         }
         args += listOf("-a", action)
-        // data and mime type
+        // data and mime type, an intent may have a type without data (e.g. ACTION_SEND)
         if (!launchParams.data.isNullOrEmpty()) {
             args += listOf("-d", launchParams.data)
-            if (!launchParams.mimeType.isNullOrEmpty()) {
-                args += listOf("-t", launchParams.mimeType)
-            }
+        }
+        if (!launchParams.mimeType.isNullOrEmpty()) {
+            args += listOf("-t", launchParams.mimeType)
         }
         // categories
         Category.list(launchParams.getCategoriesValues()).forEach { args += listOf("-c", it) }

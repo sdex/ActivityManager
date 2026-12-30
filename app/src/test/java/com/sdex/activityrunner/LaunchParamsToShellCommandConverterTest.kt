@@ -60,13 +60,23 @@ class LaunchParamsToShellCommandConverterTest {
     }
 
     @Test
-    fun `convert ignores mime type without data`() {
-        val launchParams = LaunchParams(mimeType = "text/plain")
+    fun `convert keeps mime type without data`() {
+        val launchParams = LaunchParams(
+            action = "android.intent.action.SEND",
+            mimeType = "text/plain",
+            extras = listOf(
+                LaunchParamsExtra("android.intent.extra.TEXT", "hello", LaunchParamsExtraType.STRING),
+            ),
+        )
 
         val converter = LaunchParamsToShellCommandConverter(launchParams)
         val command = converter.convert()
 
-        assertEquals("am start -a android.intent.action.MAIN", command)
+        assertEquals(
+            "am start -a android.intent.action.SEND -t text/plain " +
+                "--es android.intent.extra.TEXT hello",
+            command,
+        )
     }
 
     @Test
